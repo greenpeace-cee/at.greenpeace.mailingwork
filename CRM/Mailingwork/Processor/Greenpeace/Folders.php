@@ -6,7 +6,7 @@ class CRM_Mailingwork_Processor_Greenpeace_Folders extends CRM_Mailingwork_Proce
    * Fetch and process folders
    *
    * @return array import results
-   * @throws \CiviCRM_API3_Exception
+   * @throws \CRM_Core_Exception
    */
   public function import() {
     // array with PK of civicrm_mailingwork_folder => parent ID mailingwork_identifier

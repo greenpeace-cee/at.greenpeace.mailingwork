@@ -133,7 +133,7 @@ class CRM_Mailingwork_Processor_Base {
         'name' => 'Mailingwork',
         'return' => 'value',
       ]);
-    } catch (CiviCRM_API3_Exception $e) {
+    } catch (CRM_Core_Exception $e) {
       // TODO: setup custom fields at install/enable
     }
   }
@@ -206,7 +206,7 @@ class CRM_Mailingwork_Processor_Base {
    * Import Mailingwork mailing meta data
    *
    * @return array
-   * @throws \CiviCRM_API3_Exception
+   * @throws \CRM_Core_Exception
    */
   protected function importMailings() {
     return civicrm_api3('MailingworkMailing', 'import', [
@@ -313,7 +313,7 @@ class CRM_Mailingwork_Processor_Base {
             'name' => $optionValueName,
           ]
         );
-      } catch (CiviCRM_API3_Exception $e) {
+      } catch (CRM_Core_Exception $e) {
         // OptionValue doesn't exist yet, create it
         $this->optionValueCache[$optionGroupName][$optionValueName] = reset(
           civicrm_api3('OptionValue', 'create', [

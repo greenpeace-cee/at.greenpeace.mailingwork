@@ -182,7 +182,7 @@ class CRM_Mailingwork_Processor_Greenpeace_Bounces extends CRM_Mailingwork_Proce
    * @param $mailing
    *
    * @return array Activity
-   * @throws \CiviCRM_API3_Exception
+   * @throws \CRM_Core_Exception
    */
   protected function createActivity($contact_id, $bounceData, $mailing) {
     $parent_field = 'custom_' . CRM_Core_BAO_CustomField::getCustomFieldID(

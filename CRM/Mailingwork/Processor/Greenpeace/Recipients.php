@@ -159,7 +159,7 @@ class CRM_Mailingwork_Processor_Greenpeace_Recipients extends CRM_Mailingwork_Pr
    * @param array $mailing
    *
    * @return int|null
-   * @throws \CiviCRM_API3_Exception
+   * @throws \CRM_Core_Exception
    */
   protected function createActivity($contact_id, array $recipient, array $mailing) {
     if (is_null($this->sourceRecordTypeId)) {

@@ -9,7 +9,7 @@ class CRM_Mailingwork_BAO_MailingworkMailing extends CRM_Mailingwork_DAO_Mailing
    * @param int $mailing_id
    *
    * @return int Effective Campaign ID
-   * @throws \CiviCRM_API3_Exception
+   * @throws \CRM_Core_Exception
    * @todo this should really be something like a computed/virtual field so it's
    *       available via API.get without any extra requests. I'm not sure how to
    *       do that in a BAO though ...
@@ -28,7 +28,7 @@ class CRM_Mailingwork_BAO_MailingworkMailing extends CRM_Mailingwork_DAO_Mailing
           'id'     => $matches[1],
         ]);
       }
-      catch (CiviCRM_API3_Exception $e) {
+      catch (CRM_Core_Exception $e) {
         Civi::log()->warning('Invalid campaign ID in mailing description: "' . $matches[1] . '", description was "' . $mailing['description'] . '"');
       }
     }
