@@ -36,8 +36,9 @@ class CRM_Mailingwork_Processor_Greenpeace_Recipients extends CRM_Mailingwork_Pr
         if ($status == 'drafted') {
           continue;
         }
+        $startDate = $mailing['recipient_sync_date'] ?? '';
         Civi::log()
-          ->info("[Mailingwork/Recipients] Starting synchronization of mailing {$mailing['id']}/{$mailing['subject']}. Start Date: {$mailing['recipient_sync_date']}");
+          ->info("[Mailingwork/Recipients] Starting synchronization of mailing {$mailing['id']}/{$mailing['subject']}. Start Date: {$startDate}");
         $sending_date = new DateTime($mailing['sending_date']);
         $result = $this->importRecipients($mailing);
         // we're caching activities per mailing, so flush once done with one
