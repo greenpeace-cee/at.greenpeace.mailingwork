@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/greenpeace-cee/mailingwork.git",
-                "reference": "cd0d2b083fc919245f770e5e01bf1ee4596ffcee"
+                "reference": "ffa63702c6e59e3f8cc175a620dae0686afd2c0c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/greenpeace-cee/mailingwork/zipball/cd0d2b083fc919245f770e5e01bf1ee4596ffcee",
-                "reference": "cd0d2b083fc919245f770e5e01bf1ee4596ffcee",
+                "url": "https://api.github.com/repos/greenpeace-cee/mailingwork/zipball/ffa63702c6e59e3f8cc175a620dae0686afd2c0c",
+                "reference": "ffa63702c6e59e3f8cc175a620dae0686afd2c0c",
                 "shasum": ""
             },
             "require": {
@@ -52,7 +52,7 @@
             "support": {
                 "source": "https://github.com/greenpeace-cee/mailingwork/tree/master"
             },
-            "time": "2025-02-13T14:30:55+00:00"
+            "time": "2026-12-09T17:21:13+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",
