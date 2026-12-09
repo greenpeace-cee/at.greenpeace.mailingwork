@@ -66,7 +66,7 @@ abstract class CRM_Mailingwork_Test_MailingworkTestCase extends TestCase impleme
       // resolves the Contact_ID recipient field to contacts
       ->install(['de.systopia.identitytracker'])
       ->installMe(__DIR__)
-      ->callback([self::class, 'createSiteConfiguration'], 'mailingwork-site-configuration-v1')
+      ->callback([self::class, 'createSiteConfiguration'], 'mailingwork-site-configuration-v2')
       ->apply();
   }
 
@@ -96,6 +96,8 @@ abstract class CRM_Mailingwork_Test_MailingworkTestCase extends TestCase impleme
     self::createOptionGroup('bounce_type', ['Hardbounce' => '1', 'Softbounce' => '2']);
     self::createOptionGroup('optout_type', ['group' => '1', 'is_opt_out' => '2']);
     self::createOptionGroup('optout_source', ['Mailingwork' => '1', 'engagement_tool' => '2']);
+    // medium of opt-out activities
+    self::createOptionValue('encounter_medium', 'web', 'Web');
 
     self::createCustomGroup('activity_hierarchy', NULL, [
       'parent_activity_id' => ['data_type' => 'Int', 'html_type' => 'Text'],
