@@ -131,7 +131,7 @@ class CRM_Mailingwork_Processor_Greenpeace_Optouts extends CRM_Mailingwork_Proce
     ];
   }
 
-  private function removeGroups(array $contacts, array $groups_to_remove, array $optout, array $mailing = NULL) {
+  private function removeGroups(array $contacts, array $groups_to_remove, array $optout, ?array $mailing = NULL) {
     $count = 0;
     $groupContacts = GroupContact::get(FALSE)
       ->addWhere('contact_id', 'IN', $contacts)
@@ -199,7 +199,7 @@ class CRM_Mailingwork_Processor_Greenpeace_Optouts extends CRM_Mailingwork_Proce
     return $count;
   }
 
-  private function setSuppression(array $contacts, $suppression, array $optout, array $mailing = NULL) {
+  private function setSuppression(array $contacts, $suppression, array $optout, ?array $mailing = NULL) {
     $count = 0;
     $suppressedContacts = Contact::get(FALSE)
       ->addWhere('id', 'IN', $contacts)
