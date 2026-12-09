@@ -49,7 +49,12 @@ function _civicrm_api3_mailingwork_recipient_create_spec(&$spec) {
  * @throws \Exception
  */
 function civicrm_api3_mailingwork_recipient_create($params) {
-  $client = Client::getClient($params['username'], $params['password']);
+  $client = Client::getClient(
+    $params['username'],
+    $params['password'],
+    FALSE,
+    CRM_Mailingwork_Processor_Base::getDefaultHandler()
+  );
   $response = $client->api('recipient')->createRecipient(
     $params['mailingwork_list_id'],
     $params['mailingwork_fields']

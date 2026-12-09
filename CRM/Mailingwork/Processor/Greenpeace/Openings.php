@@ -50,8 +50,9 @@ class CRM_Mailingwork_Processor_Greenpeace_Openings extends CRM_Mailingwork_Proc
     $opening_count = 0;
     foreach ($mailings['values'] as $id => $mailing) {
       try {
+        $startDate = $mailing['opening_sync_date'] ?? '';
         Civi::log()
-          ->info("[Mailingwork/Openings] Starting synchronization of mailing {$mailing['id']}/{$mailing['subject']}. Start Date: {$mailing['opening_sync_date']}");
+          ->info("[Mailingwork/Openings] Starting synchronization of mailing {$mailing['id']}/{$mailing['subject']}. Start Date: {$startDate}");
         $results[$id] = $this->importMailingOpenings($mailing);
         if ($results[$id]['success'] && $this->isSyncCompleted($mailing)) {
           civicrm_api3('MailingworkMailing', 'create', [

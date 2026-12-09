@@ -12,6 +12,17 @@ class CRM_Mailingwork_Page_Mailings extends CRM_Core_Page {
       ],
     ])['values'];
     foreach ($mailings as $id => $mailing) {
+      // API3 leaves out empty fields
+      $mailings[$id] += array_fill_keys([
+        'subject',
+        'description',
+        'sending_date',
+        'mailingwork_folder_id',
+        'recipient_sync_date',
+        'opening_sync_date',
+        'click_sync_date',
+        'bounce_sync_date',
+      ], '');
       $mailings[$id]['type_id'] = CRM_Core_PseudoConstant::getLabel(
         'CRM_Mailingwork_BAO_MailingworkMailing',
         'type_id',

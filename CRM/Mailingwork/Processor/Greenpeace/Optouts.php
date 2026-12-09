@@ -131,7 +131,7 @@ class CRM_Mailingwork_Processor_Greenpeace_Optouts extends CRM_Mailingwork_Proce
     ];
   }
 
-  private function removeGroups(array $contacts, array $groups_to_remove, array $optout, array $mailing = NULL) {
+  private function removeGroups(array $contacts, array $groups_to_remove, array $optout, ?array $mailing = NULL) {
     $count = 0;
     $groupContacts = GroupContact::get(FALSE)
       ->addWhere('contact_id', 'IN', $contacts)
@@ -199,7 +199,7 @@ class CRM_Mailingwork_Processor_Greenpeace_Optouts extends CRM_Mailingwork_Proce
     return $count;
   }
 
-  private function setSuppression(array $contacts, $suppression, array $optout, array $mailing = NULL) {
+  private function setSuppression(array $contacts, $suppression, array $optout, ?array $mailing = NULL) {
     $count = 0;
     $suppressedContacts = Contact::get(FALSE)
       ->addWhere('id', 'IN', $contacts)
@@ -232,7 +232,7 @@ class CRM_Mailingwork_Processor_Greenpeace_Optouts extends CRM_Mailingwork_Proce
           'option_group_id' => 'optout_type',
           'name' => $suppression,
         ]))
-        ->addValue('optout_information.optout_identifier', $mailing['id'])
+        ->addValue('optout_information.optout_identifier', $mailing['id'] ?? NULL)
         ->addValue('optout_information.optout_item', $optout[self::EMAIL_FIELD])
         ->addValue('subject', "Added \"{$suppression_title}\" via Mailingwork")
         ->addChain('activity_contact', ActivityContact::create(FALSE)
@@ -244,7 +244,7 @@ class CRM_Mailingwork_Processor_Greenpeace_Optouts extends CRM_Mailingwork_Proce
       if (!is_null($mailing)) {
         $parent = $this->getParentActivity($contact['id'], $optout, $mailing);
       }
-      $campaign_id = $mailing['campaign_id'];
+      $campaign_id = $mailing['campaign_id'] ?? NULL;
       if (!is_null($parent)) {
         $activity->addValue('activity_hierarchy.parent_activity_id', $parent['activity_id']);
         if (!empty($parent['campaign_id'])) {

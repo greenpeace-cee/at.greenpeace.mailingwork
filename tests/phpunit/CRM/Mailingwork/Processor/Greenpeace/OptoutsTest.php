@@ -1,7 +1,7 @@
 <?php
 
 use Civi\Test\HeadlessInterface;
-use Civi\Test\HookInterface;
+use Civi\Core\HookInterface;
 use Civi\Test\TransactionalInterface;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
@@ -16,6 +16,13 @@ use PHPUnit\Framework\TestCase;
  */
 class CRM_Mailingwork_Processor_Greenpeace_OptoutsTest extends TestCase implements HeadlessInterface, HookInterface, TransactionalInterface {
   use \Civi\Test\Api3TestTrait;
+
+  /**
+   * API version for callAPISuccess().
+   *
+   * @var int
+   */
+  protected $_apiversion = 3;
 
   /**
    * @var mixed
@@ -44,6 +51,7 @@ class CRM_Mailingwork_Processor_Greenpeace_OptoutsTest extends TestCase implemen
 
   public function setUpHeadless() {
     return \Civi\Test::headless()
+      ->install(['de.systopia.identitytracker'])
       ->installMe(__DIR__)
       ->apply(TRUE);
   }

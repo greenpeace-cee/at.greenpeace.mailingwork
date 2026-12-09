@@ -9,8 +9,9 @@ The extension is licensed under [AGPL-3.0](LICENSE.txt).
 
 ## Requirements
 
-* PHP 7.2+
-* CiviCRM (5.24+)
+* PHP 8.5
+* CiviCRM 6.21
+* [Identity Tracker](https://github.com/systopia/de.systopia.identitytracker)
 
 ## Installation (Web UI)
 

@@ -66,5 +66,4 @@ function mailingwork_civicrm_navigationMenu(&$menu) {
     'operator' => 'OR',
     'separator' => 0,
   ));
-  _mailingwork_civix_navigationMenu($menu);
 }

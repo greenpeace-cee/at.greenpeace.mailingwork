@@ -1,6 +1,21 @@
 <?php
 
-class CRM_Mailingwork_BAO_MailingworkFolder extends CRM_Mailingwork_DAO_MailingworkFolder {
+class CRM_Mailingwork_BAO_MailingworkFolder extends CRM_Mailingwork_DAO_MailingworkFolder implements \Civi\Core\HookInterface {
+
+  /**
+   * Folder options (parent folder, mailing folder) are cached in the metadata
+   * cache across requests: clear it when folders are added or removed, so API3
+   * validation accepts new folders. The import saves every folder on each run,
+   * so edits don't clear it: a renamed folder keeps its old label on the
+   * Mailings page until the cache expires.
+   *
+   * @param \Civi\Core\Event\PostEvent $event
+   */
+  public static function self_hook_civicrm_post(\Civi\Core\Event\PostEvent $event): void {
+    if ($event->action !== 'edit') {
+      Civi::cache('metadata')->clear();
+    }
+  }
 
   /**
    * Get the campaign ID either explicitly set for this folder, inherited from
