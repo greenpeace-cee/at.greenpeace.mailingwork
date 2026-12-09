@@ -26,6 +26,7 @@ class CRM_Mailingwork_Processor_Greenpeace_RetainedEmailsTest extends TestCase i
 
   public function setUpHeadless() {
     return \Civi\Test::headless()
+      ->install(['de.systopia.identitytracker'])
       ->installMe(__DIR__)
       ->apply();
   }
