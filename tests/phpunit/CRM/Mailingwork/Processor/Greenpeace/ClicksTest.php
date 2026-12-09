@@ -4,7 +4,7 @@ use Civi\Api4;
 use Civi\Test;
 use Civi\Test\Api3TestTrait;
 use Civi\Test\HeadlessInterface;
-use Civi\Test\HookInterface;
+use Civi\Core\HookInterface;
 use Civi\Test\TransactionalInterface;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
