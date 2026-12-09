@@ -9,6 +9,8 @@ class CRM_Mailingwork_Page_Folders extends CRM_Core_Page {
     ])['values'];
 
     foreach ($folders as $id => $folder) {
+      // API3 leaves out empty fields
+      $folders[$id] += array_fill_keys(['name', 'campaign_id'], '');
       if (!empty($folder['campaign_id'])) {
         $folders[$id]['campaign_id'] = CRM_Core_PseudoConstant::getLabel(
           'CRM_Mailingwork_BAO_MailingworkFolder',
