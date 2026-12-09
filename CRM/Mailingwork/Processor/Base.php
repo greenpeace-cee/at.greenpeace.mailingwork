@@ -84,9 +84,25 @@ class CRM_Mailingwork_Processor_Base {
    */
   public function __construct(array $params, $url = FALSE, $handler = NULL) {
     $this->params = $params;
-    $this->client = Client::getClient($params['username'], $params['password'], $url, $handler);
+    $this->client = Client::getClient($params['username'], $params['password'], $url, $handler ?? self::getDefaultHandler());
     $this->preloadFields();
     $this->preloadPseudoConstants();
+  }
+
+  /**
+   * Set the Guzzle handler for clients created without one (tests).
+   *
+   * @param callable|null $handler
+   */
+  public static function setDefaultHandler(?callable $handler): void {
+    \Civi::$statics[__CLASS__]['handler'] = $handler;
+  }
+
+  /**
+   * @return callable|null
+   */
+  public static function getDefaultHandler(): ?callable {
+    return \Civi::$statics[__CLASS__]['handler'] ?? NULL;
   }
 
   protected function preloadFields() {
