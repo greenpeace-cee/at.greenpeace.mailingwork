@@ -17,6 +17,13 @@ use PHPUnit\Framework\TestCase;
 class CRM_Mailingwork_Processor_Greenpeace_FoldersTest extends TestCase implements HeadlessInterface, HookInterface, TransactionalInterface {
   use \Civi\Test\Api3TestTrait;
 
+  /**
+   * API version for callAPISuccess().
+   *
+   * @var int
+   */
+  protected $_apiversion = 3;
+
   public function setUpHeadless() {
     return \Civi\Test::headless()
       ->installMe(__DIR__)

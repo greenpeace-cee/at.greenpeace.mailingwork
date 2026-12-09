@@ -18,6 +18,13 @@ class CRM_Mailingwork_Processor_Greenpeace_OptoutsTest extends TestCase implemen
   use \Civi\Test\Api3TestTrait;
 
   /**
+   * API version for callAPISuccess().
+   *
+   * @var int
+   */
+  protected $_apiversion = 3;
+
+  /**
    * @var mixed
    */
   private $campaignId;
